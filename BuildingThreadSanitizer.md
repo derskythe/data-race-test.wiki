@@ -21,7 +21,7 @@ chmod +x ./get_and_build_tsan.sh && \
 >
 > I didn't find a correct URL<br />
 > 
-> Please see a latest tutorial how to build from sources: https://github.com/google/sanitizers/wiki/ThreadSanitizerDevelopment
+> Please see a latest tutorial how to [build from sources](https://github.com/google/sanitizers/wiki/ThreadSanitizerDevelopment)
 > 
 
 > [!WARNING]
