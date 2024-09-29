@@ -41,6 +41,7 @@ private:
 ```
 
 In order to avoid false warnings, race detectors need to understand that the reference counting implements correct synchronization.<br />
+
 Namely, the tools need to understand that every event occurred before the decrement happens-before the events <br />
 that occur after the reference counter became zero.<br />
 
