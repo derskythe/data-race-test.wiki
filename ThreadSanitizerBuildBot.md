@@ -43,4 +43,5 @@ This will extract the binaries into a `tsan-x86-windows` subdirectory, `tsan.bat
 
 ThreadSanitizer itself is published under [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).<br />
 The binaries for Windows depend on third party software,<br />
-[https://raw.githubusercontent.com/derskythe/data-race-test/refs/heads/master/tsan/license_for_windows.txt](see for the details).
+
+[see for the details](https://raw.githubusercontent.com/derskythe/data-race-test/refs/heads/master/tsan/license_for_windows.txt).
