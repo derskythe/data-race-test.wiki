@@ -1,9 +1,21 @@
 ## Introduction
 
-Various detectors of data races (such as [Helgrind](https://valgrind.org/docs/manual/hg-manual.html), [DRD](https://valgrind.org/docs/manual/drd-manual.html), [Intel Parallel Inspector](https://www.intel.com/content/www/us/en/developer/tools/oneapi/inspector.html), [Sun Studio Thread Analyzer](https://docs.oracle.com/cd/E19205-01/820-0619/index.html) or **ThreadSanitizer**) rely on their ability to intercept and interpret synchronization events of the analyzed program.<br />
-For example, all these race detectors know the semantics of `pthread_mutex_lock` and similar functions.<br />
-However, it is hard or impossible to interpret raw atomic instructions as synchronization (e.g. treating every compare-and-exchange instruction or every instruction with lock prefix as a synchronization event will make the analysis very slow and conservative).<br />
+Various detectors of data races, such as 
+
+* [Helgrind](https://valgrind.org/docs/manual/hg-manual.html), 
+* [DRD](https://valgrind.org/docs/manual/drd-manual.html), 
+* [Intel Parallel Inspector](https://www.intel.com/content/www/us/en/developer/tools/oneapi/inspector.html), 
+* [Sun Studio Thread Analyzer](https://docs.oracle.com/cd/E19205-01/820-0619/index.html) or 
+* **ThreadSanitizer**
+
 <br />
+rely on their ability to intercept and interpret synchronization events of the analyzed program.<br />
+For example, all these race detectors know the semantics of `pthread_mutex_lock` and similar functions.<br />
+However, it is hard or impossible to interpret raw atomic instructions as synchronization <br />
+(e.g. treating every compare-and-exchange instruction or every instruction with lock prefix as a synchronization event<br />
+will make the analysis very slow and conservative).<br />
+<br />
+
 One of the most frequent patterns of lock-free synchronization is _atomic reference counting_. 
 
 ```C++
@@ -185,6 +197,69 @@ int main()
 EOF 
 /usr/bin/g++ -g -lpthread string_test.cc ./tsan.sh ./a.out
 ```
+
+<details>
+<summary>The following is the same code, but with highlighting</summary>
+
+```C++
+
+#include <iostream>
+#include <pthread.h>
+#include <pthread_mutex.h>
+#include <string>
+
+using namespace std;
+
+string *s;
+
+pthread_mutex_t mu;
+pthread_cond_t cv;
+int done = 0;
+
+void Thread(void)
+{
+    string x = *s;
+
+    // calls _M_refcopy().
+    pthread_mutex_lock(&mu);
+    done++;
+    pthread_cond_signal(&cv);
+    pthread_mutex_unlock(&mu); // x is destructed, calls _M_dispose
+}
+
+const int kNThreads = 3;
+
+int main()
+{
+    s = new string("foo");
+    pthread_t t[kNThreads];
+    pthread_mutex_init(&mu, 0);
+    pthread_cond_init(&cv, 0);
+
+    // start threads.
+    for (int i = 0; i < kNThreads; i++)
+    {
+        pthread_create(&t[i], 0, Thread, 0);
+    }
+
+    // wait for threads to copy 's', but don't wait for threads to exit.
+    pthread_mutex_lock(&mu);
+    while (done != kNThreads)
+    {
+        pthread_cond_wait(&cv, &mu);
+    }
+    pthread_mutex_unlock(&mu);
+
+    // s has been copied few times, now delete it.
+    // Last of the destructors (either here ot in Thread() will call _M_destroy).
+    delete s;
+    // calls _M_dispose.
+}
+```
+
+
+</details>
+
 
 You should get the following race report (false warning):
 
