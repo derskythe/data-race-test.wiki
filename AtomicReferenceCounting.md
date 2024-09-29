@@ -10,7 +10,7 @@ Various detectors of data races, such as
 
 <br />
 rely on their ability to intercept and interpret synchronization events of the analyzed program.<br />
-For example, all these race detectors know the semantics of `pthread_mutex_lock` and similar functions.<br />
+For example, all these race detectors know the semantics of `pthread_mutex_lock `and similar functions. <br />
 However, it is hard or impossible to interpret raw atomic instructions as synchronization <br />
 (e.g. treating every compare-and-exchange instruction or every instruction with lock prefix as a synchronization event<br />
 will make the analysis very slow and conservative).<br />
@@ -40,7 +40,8 @@ private:
 ```
 
 In order to avoid false warnings, race detectors need to understand that the reference counting implements correct synchronization.<br />
-Namely, the tools need to understand that every event occurred before the decrement happens-before the events that occur after the reference counter became zero.<br />
+Namely, the tools need to understand that every event occurred before the decrement happens-before the events <br />
+that occur after the reference counter became zero.<br />
 
 With the `DynamicAnnotations` the most straightforward way to explain this to the tool is to annotated the code of `Unref()`:
 
@@ -88,7 +89,8 @@ _M_dispose(const _Alloc& __a)
 } // XXX MT
 ```
 
-This is the correct and the most common way of implementing atomic reference counting. The problem is that the race detectors do no understand it because `__gnu_cxx::__exchange_and_add_dispatch` ends up compiling into one atomic instruction.
+This is the correct and the most common way of implementing atomic reference counting. <br />
+The problem is that the race detectors do no understand it because `__gnu_cxx::__exchange_and_add_dispatch` ends up compiling into one atomic instruction.
 <br />
 
 Generally, race detectors can not distinguish when such atomic instructions are used for decrementing reference counters or when they are used for other purposes<br />
@@ -97,7 +99,7 @@ Generally, race detectors can not distinguish when such atomic instructions are 
 > [!IMPORTANT]
 > 
 > NEW: As of Aug 13, 2010, `libstdc++` contains the annotations for race detectors.<br />
-> See [https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug.html]() and [http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45276](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=45276)
+> [See](https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug.html) and [GNU.org BugZilla](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=45276)
 > 
 
 ## Reference counting in foo
@@ -109,16 +111,12 @@ Generally, race detectors can not distinguish when such atomic instructions are 
 >
 > _Proposal for library developers_
 
-If you develop or maintain any widely used C/C++ library which works in multi-threaded context, it is in your best interest to support dynamic race detectors.<br />
-<br />
+* If you develop or maintain any widely used C/C++ library which works in multi-threaded context, it is in your best interest to support dynamic race detectors.<br />
+* If you library does not itself use synchronization, or if it uses only standard `pthread_*` functions, you don't need to do anything else.<br />
+* If your library does use some custom synchronization based on atomic instructions, we ask you to help the race detectors understand this code.
 
-If you library does not itself use synchronization, or if it uses only standard `pthread_*` functions, you don't need to do anything else.<br />
-
-If your library does use some custom synchronization based on atomic instructions, we ask you to help the race detectors understand this code.<br />
-<br />
-
-In many cases, the simplest way to explain custom synchronization to the race detectors is to use `DynamicAnnotations` (as shown above) or equivalent [Helgrind client requests](https://valgrind.org/docs/manual/hg-manual.html#hg-manual.client-requests),<br />
-but we expect that for some libraries this will be unacceptable due to additional dependency.
+In many cases, the simplest way to explain custom synchronization to the race detectors is to use `DynamicAnnotations` (as shown above)<br /> 
+or equivalent [Helgrind client requests](https://valgrind.org/docs/manual/hg-manual.html#hg-manual.client-requests), but we expect that for some libraries this will be unacceptable due to additional dependency.
 
 ## How to try get **ThreadSanitizer**
 
@@ -136,7 +134,7 @@ chmod +x tsan.sh
 >
 > I didn't find a correct URL<br />
 > 
-> Please see a latest tutorial how to build from sources: https://github.com/google/sanitizers/wiki/ThreadSanitizerDevelopment
+> Please see a latest tutorial how to [build from sources](google/sanitizers/wiki/ThreadSanitizerDevelopment)
 > 
 
 
