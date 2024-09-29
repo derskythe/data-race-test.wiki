@@ -90,6 +90,7 @@ _M_dispose(const _Alloc& __a)
 
 This is the correct and the most common way of implementing atomic reference counting. The problem is that the race detectors do no understand it because `__gnu_cxx::__exchange_and_add_dispatch` ends up compiling into one atomic instruction.
 <br />
+
 Generally, race detectors can not distinguish when such atomic instructions are used for decrementing reference counters or when they are used for other purposes<br />
 (e.g. maintaining a thread-safe counter which is not used to synchronize anything but itself).
 
@@ -110,17 +111,18 @@ Generally, race detectors can not distinguish when such atomic instructions are 
 
 If you develop or maintain any widely used C/C++ library which works in multi-threaded context, it is in your best interest to support dynamic race detectors.<br />
 <br />
+
 If you library does not itself use synchronization, or if it uses only standard `pthread_*` functions, you don't need to do anything else.<br />
+
 If your library does use some custom synchronization based on atomic instructions, we ask you to help the race detectors understand this code.<br />
 <br />
+
 In many cases, the simplest way to explain custom synchronization to the race detectors is to use `DynamicAnnotations` (as shown above) or equivalent [Helgrind client requests](https://valgrind.org/docs/manual/hg-manual.html#hg-manual.client-requests),<br />
 but we expect that for some libraries this will be unacceptable due to additional dependency.
 
-## How to try
+## How to try get **ThreadSanitizer**
 
 You can try **ThreadSanitizer** yourself and see what reports appear due to unannotated reference counting.<br />
-
-### Get **ThreadSanitizer**
 
 Assumes you are on x86_64 Linux. Tested on Ubuntu 8.04
 
