@@ -5,7 +5,7 @@ Please make sure the bots are green for the given revision when downloading a `T
 
 ## Downloading `TSan` binaries
 
-You may download the latest **ThreadSanitizer** binaries at http://build.chromium.org/p/client.tsan/binaries.
+You may download the latest **ThreadSanitizer** binaries at http://build.chromium.org/p/client.tsan/binaries
 
 ### For Linux and Mac
 
@@ -44,4 +44,4 @@ This will extract the binaries into a `tsan-x86-windows` subdirectory, `tsan.bat
 **ThreadSanitizer** itself is published under [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).<br />
 The binaries for Windows depend on third party software,<br />
 
-[See for the details](derskythe/data-race-test/tsan/license_for_windows.txt)
+[See for the details](https://raw.githubusercontent.com/derskythe/data-race-test/refs/heads/master/tsan/license_for_windows.txt)
