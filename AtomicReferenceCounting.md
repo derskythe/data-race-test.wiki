@@ -10,6 +10,7 @@ Various detectors of data races, such as
 
 <br />
 rely on their ability to intercept and interpret synchronization events of the analyzed program.<br />
+
 For example, all these race detectors know the semantics of `pthread_mutex_lock` and similar functions. <br />
 However, it is hard or impossible to interpret raw atomic instructions as synchronization <br />
 (e.g. treating every compare-and-exchange instruction or every instruction with lock prefix as a synchronization event<br />
@@ -259,7 +260,7 @@ int main()
 
 
 </details>
-
+<br /><br />
 
 You should get the following race report (false warning):
 
