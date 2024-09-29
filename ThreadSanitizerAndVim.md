@@ -3,7 +3,7 @@
 > Summary: Viewing **ThreadSanitizer's** output in **Vim**
 >
 
-You can do magic things with [Vim](http://vim.org/).<br />
+You can do magic things with [Vim](https://www.vim.org/).<br />
 One of such things is that you can use **Vim** as a GUI for **ThreadSanitizer**.<br />
 
 Here is an example:<br />
@@ -34,7 +34,7 @@ while lnum < 100
 endwhile
 ```
 
-Now, create a file `$HOME/.vim/syntax/tsan.vim` and define **ThreadSanitizer** (`tsan`) syntax there. 
+Now, create a file `$HOME/.vim/syntax/tsan.vim` and define **ThreadSanitizer** (`tsan`) syntax there:
 
 ```Vim
 " define the syntax groups for ThreadSanitizer's output 
@@ -63,7 +63,7 @@ hi TS_FirstFunc cterm=bold
 > [!NOTE]
 > 
 > That `tsan` output has `{{{` and `}}}` markers in it. <br />
-> They are for [Vim folds](http://www.vim.org/htmldoc/fold.html).<br />
+> They are for [Vim folds](https://vimdoc.sourceforge.net/htmldoc/fold.html).<br />
 > In short, you can open and close sections of the log file.
 
 ## Viewing logs with frames
