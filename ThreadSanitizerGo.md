@@ -27,7 +27,7 @@ src/pkg/net/http/transport_test.go:896 +0x463 testing.tRunner()
 src/pkg/testing/testing.go:297 +0xc9 
 ```
 
-> [!ATTENTION]
+> [!CAUTION]
 > 
 > Currently the tool has found 27 data races in the standard library and 60+ data races elsewhere<br />
 > The tool significantly slowdowns programs (~2-10x) and has high memory overhead (~5-10x)<br />
