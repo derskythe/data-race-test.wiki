@@ -1,69 +1,84 @@
-## Please HELP!!!
+> [!WARNING]
+>
+> **Please HELP!!!**<br />
+> 
+> Reader, we need your help! We want to collect an exhaustive and well annotated list of links to all materials related to race detection.
+>
 
-Reader, we need your help! We want to collect an exhaustive and well annotated list of links to all materials related to race detection.
+# Race detectors
 
-## Race detectors
-
-### Intel Thread Checker
+## Intel Thread Checker
         
-- [x] Pure happens-before race detector, available on both Windows and Linux
-- [x] Supports annotations
-- [x] Supports both compile-time and run-time instrumentation 
-- [x] A couple of papers are available:
-     * [U. Banerjee, B. Bliss, Z. Ma, and P. Petersen - A theory of data race detection](https://dl.acm.org/doi/10.1145/1147403.1147416)
-     * [U. Banerjee, B. Bliss, Z. Ma, and P. Petersen - Unraveling Data Race Detection in the Intel® Thread Checker](https://sites.cs.ucsb.edu/~arch/spr07-seminar/papers/UnravelingDataRace.pdf)
-- [x] [Product homepage](https://www.intel.com/content/www/us/en/developer/tools/oneapi/inspector.html#gs.fxab24)
-- [x] Available for download the Linux version for noncommercial use
+:heavy_check_mark: Pure happens-before race detector, available on both Windows and Linux<br />
+:heavy_check_mark: Supports annotations<br />
+:heavy_check_mark: Supports both compile-time and run-time instrumentation <br />
+:heavy_check_mark: [Product homepage](https://www.intel.com/content/www/us/en/developer/tools/oneapi/inspector.html#gs.fxab24) <br />
+:heavy_check_mark: Available for download the Linux version for noncommercial use <br />
+:heavy_check_mark: A couple of papers are available:<br />
+* [U. Banerjee, B. Bliss, Z. Ma, and P. Petersen - A theory of data race detection](https://dl.acm.org/doi/10.1145/1147403.1147416)
+* [U. Banerjee, B. Bliss, Z. Ma, and P. Petersen - Unraveling Data Race Detection in the Intel® Thread Checker](https://sites.cs.ucsb.edu/~arch/spr07seminar/papers/UnravelingDataRace.pdf) 
 
-### Sun Thread Analyzer
-- [x] Hyrbid race detector, available on Solaris, SuSE Linux Enterprise Server 9 and the Red Hat Enterprise Linux 4
-- [x] Supports annotations ([documentation](https://docs.oracle.com/cd/E19205-01/820-0619/820-0619.pdf))
-- [x] Requires compile-time instrumentation
+## Sun Thread Analyzer
+
+:heavy_check_mark: Hyrbid race detector, available on Solaris, SuSE Linux Enterprise Server 9 and the Red Hat Enterprise Linux 4<br />
+:heavy_check_mark: Supports annotations ([documentation](https://docs.oracle.com/cd/E19205-01/820-0619/820-0619.pdf))<br />
+:heavy_check_mark: Requires compile-time instrumentation
       
-### Helgrind
-- [x] Pure happens-before race detector (since 3.4), available on Linux and Mac
-- [x] Doesn't support annotations (as of August 14, work in progress)
-- [x] Based on Valgrind run-time instrumentation framework
-- [x] Open sourced as a part of Valgrind ([download](https://valgrind.org/downloads/), [manual](https://valgrind.org/docs/manual/hg-manual.html))
+## Helgrind
 
-### DRD
-- [x] Pure happens-before race detector, available on Linux and Mac
-- [x] Annotations are (partly?) supported (as of August 14, work in progress)
-- [x] Based on Valgrind run-time instrumentation framework
-- [x] Open sourced as a part of Valgrind ([download](https://valgrind.org/downloads/), [manual](https://valgrind.org/docs/manual/drd-manual.html))
+:heavy_check_mark: Pure happens-before race detector (since 3.4), available on Linux and Mac<br />
+:heavy_check_mark: Doesn't support annotations (as of August 14, work in progress)<br />
+:heavy_check_mark: Based on Valgrind run-time instrumentation framework<br />
+:heavy_check_mark: Open sourced as a part of Valgrind ([download](https://valgrind.org/downloads/), [manual](https://valgrind.org/docs/manual/hg-manual.html))
 
-### MTRAT/MSDK
-- [x] IBM's Race detector for Java
-- [x] [Article](https://dl.acm.org/doi/10.1145/1639622.1639627)
+## DRD
 
-### Lamport's paper
-- [x] [L. Lamport, Time, clocks, and the ordering of events in a distributed system](https://dl.acm.org/doi/pdf/10.1145/359545.359563) 
+:heavy_check_mark: Pure happens-before race detector, available on Linux and Mac<br />
+:heavy_check_mark: Annotations are (partly?) supported (as of August 14, work in progress)<br />
+:heavy_check_mark: Based on Valgrind run-time instrumentation framework<br />
+:heavy_check_mark: Open sourced as a part of Valgrind ([download](https://valgrind.org/downloads/), [manual](https://valgrind.org/docs/manual/drd-manual.html))
 
-### Eraser
-- [x] Lockset-based race detector
-- [x] [S. Savage , M. Burrows , G. Nelson , P. Sobalvarro, T. Anderson - Eraser: a dynamic data race detector for multithreaded programs](https://dl.acm.org/doi/10.1145/265924.265927)
+## MTRAT/MSDK
 
-### ThreadSanitizer
-- [x] Valgrind-based race detector
-- [x] Supports both hybrid and pure happens-before modes, available on Linux and Mac
-- [x] Support annotations
-- [x] Based on Valgrind run-time instrumentation framework
-- [x] Open sourced (download instructions, manual)
-- [x] Paper presented at [WBIA'09](http://pintool.org/wbia09.pdf), pages [62-71](https://dl.acm.org/doi/10.1145/1791194.1791203#bibliography)
+:heavy_check_mark: IBM's Race detector for Java<br />
+:heavy_check_mark: [Article](https://dl.acm.org/doi/10.1145/1639622.1639627)
 
-## Articles on race detection
+## Lamport's paper
+
+:heavy_check_mark: [L. Lamport, Time, clocks, and the ordering of events in a distributed system](https://dl.acm.org/doi/pdf/10.1145/359545.359563) 
+
+## Eraser
+
+:heavy_check_mark: Lockset-based race detector<br />
+:heavy_check_mark: [S. Savage , M. Burrows , G. Nelson , P. Sobalvarro, T. Anderson - Eraser: a dynamic data race detector for multithreaded programs](https://dl.acm.org/doi/10.1145/265924.265927)
+
+## ThreadSanitizer
+
+:heavy_check_mark: Valgrind-based race detector
+<br />
+:heavy_check_mark: Supports both hybrid and pure happens-before modes, available on Linux and Mac
+<br />
+:heavy_check_mark: Support annotations
+<br />
+:heavy_check_mark: Based on Valgrind run-time instrumentation framework
+<br />
+:heavy_check_mark: Open sourced (download instructions, manual)
+<br />
+:heavy_check_mark: Paper presented at [WBIA'09](http://pintool.org/wbia09.pdf), pages [62-71](https://dl.acm.org/doi/10.1145/1791194.1791203#bibliography)
+
+# Articles on race detection
 
 * [ConMem: Detecting Severe Concurrency Bugs through an Effect-Oriented Approach](https://pages.cs.wisc.edu/~shanlu/paper/asplos184-zhang.pdf). Wei Zhang, Chong Sun, and Shan Lu. 15th International Conference on Architecture Support for Programming Languages and Operating Systems (ASPLOS'10)
 * [Conflict Exceptions: Simplifying Concurrent Language Semantics with Precise Hardware Exceptions for Data-Races](http://www.cs.washington.edu/homes/luisceze/publications/isca173-lucia.pdf) — fast race detection which requires hardware support
 * [Adversarial Memory for Detecting Destructive Races](http://slang.soe.ucsc.edu/cormac/papers/pldi10.pdf) -- automatically checking if a race is benign or harmful
 * [Effective Data-Race Detection for the Kernel](http://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf). John Erickson, Madanlal Musuvathi, Sebastian Burckhardt, and Kirk Olynyk, Microsoft Research. — Using hardware break points and watch points to detect races at run-time. As ingenious as it is simple!
 
-## General bug-finding links
+# General bug-finding links
 
 * [A Few Billion Lines of Code Later: Using Static Analysis to Find Bugs in the Real World](https://cacm.acm.org/research/a-few-billion-lines-of-code-later/) <br />
 Extremely entertaining reading about the "Coverity" static analysis tool.
 
-## High-Level Data Races
+# High-Level Data Races
 
 * [High-Level Data Races. Cyrille Artho, Klaus Havelund, Armin Biere](https://fmv.jku.at/papers/ArthoHavelundBiere-STVR-13-4-2003.pdf)<br />
 Continuation Eraser approach. Basic examination object is set of access to variables near lock. Intersect of this sets for same lock produced view of variables - one of basic definition in this paper. Unhappily, this algorithm doesn't help us in First motivational example. It's cover Inconsistent state. By the way, article describe high level data-race occurred in NASA spacecraft controller. Algorithm described in **Section 3** and occupy only one page.<br />
