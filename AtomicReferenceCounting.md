@@ -6,7 +6,7 @@ Various detectors of data races, such as
 * [DRD](https://valgrind.org/docs/manual/drd-manual.html), 
 * [Intel Parallel Inspector](https://www.intel.com/content/www/us/en/developer/tools/oneapi/inspector.html), 
 * [Sun Studio Thread Analyzer](https://docs.oracle.com/cd/E19205-01/820-0619/index.html) or 
-* **ThreadSanitizer**
+* **ThreadSanitizer** 🥇 
 
 <br />
 rely on their ability to intercept and interpret synchronization events of the analyzed program.<br />
